@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#284e40">
+  <title>MoodMirror · A little space for you</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="MoodMirror home"><span class="brand-mark">m</span>moodmirror<span class="brand-dot">.</span></a>
+    <div class="sidebar-label">YOUR SPACE</div>
+    <nav aria-label="Main navigation">
+      <button class="nav-item active" id="overview-nav"><span aria-hidden="true">◫</span> Overview</button>
+      <button class="nav-item" id="journal-nav"><span aria-hidden="true">▤</span> My journal</button>
+      <button class="nav-item" id="model-nav"><span aria-hidden="true">◎</span> About the model</button>
+    </nav>
+    <div class="sidebar-note"><span class="note-spark">✳</span><p>You don’t have to have it all figured out to begin.</p><span>One entry at a time.</span></div>
+    <div class="privacy"><span class="privacy-dot"></span><div>Local. Personal. Yours.<small>Saved on this computer</small></div></div>
+  </aside>
+
+  <main>
+    <header class="topbar"><div><div class="eyebrow">A LITTLE SPACE FOR YOU</div><p id="today-label"></p></div><button class="button primary" id="new-entry">＋ New reflection</button></header>
+    <section id="dashboard" aria-label="Overview">
+      <section class="hero">
+        <div class="hero-copy"><span class="hero-kicker">MEET YOURSELF WHERE YOU ARE</span><h1>Make room for<br>how you feel.</h1><p>A few honest words today.<br>A better understanding of your patterns over time.</p><button id="hero-write" class="button light">Take a moment to reflect <span aria-hidden="true">↗</span></button></div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="mirror"><div class="mirror-sun"></div><div class="mirror-hill one"></div><div class="mirror-hill two"></div></div><span class="art-star">✳</span><span class="art-caption">a moment, just for you</span></div>
+      </section>
+      <div class="section-heading"><h2>Your reflection, at a glance</h2><span>Small steps count.</span></div>
+      <section class="stats" aria-label="Journal statistics">
+        <article class="stat"><div class="stat-label">Journal entries <span>▤</span></div><div class="stat-value" id="stat-entries">0</div><small>Every reflection matters</small></article>
+        <article class="stat"><div class="stat-label">Current streak <span>✧</span></div><div class="stat-value"><span id="stat-streak">0</span> <span class="stat-unit">days</span></div><small>Today or yesterday counts</small></article>
+        <article class="stat"><div class="stat-label">Words reflected <span>≋</span></div><div class="stat-value" id="stat-words">0</div><small>A little more self-understanding</small></article>
+        <article class="stat"><div class="stat-label">Most common emotion <span>◎</span></div><div class="stat-value word" id="stat-emotion">—</div><small>From entries in the last 14 days</small></article>
+      </section>
+      <section class="charts-grid">
+        <article class="panel timeline-panel"><div class="panel-head"><div><h2>Your mood over time</h2><p>Your own check-ins, from 1 to 5</p></div><span class="period">PAST 14 DAYS</span></div><div id="timeline-chart" class="chart-area"></div><p class="chart-footnote">Each point is your average check-in for that day. Missing days stay empty.</p></article>
+        <article class="panel emotions-panel"><div class="panel-head"><div><h2>A spectrum of feelings</h2><p>Emotions across recent entries</p></div><span class="small-flower" aria-hidden="true">✳</span></div><div id="emotion-chart" class="emotion-chart"></div><p class="chart-footnote">Your corrections take priority over predictions.</p></article>
+      </section>
+    </section>
+
+    <section id="journal-section" class="journal-section" aria-label="Journal entries">
+      <div class="section-heading journal-heading"><div><h2 id="journal-heading">Recent reflections</h2><p>Your words, a little perspective.</p></div><div class="exports"><a href="/api/export?format=json" class="text-link" download>Export JSON ↗</a><a href="/api/export?format=csv" class="text-link" download>CSV ↗</a></div></div>
+      <div class="filters"><label class="search-field"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search your reflections…" aria-label="Search journal entries" maxlength="200"></label><select id="emotion-filter" aria-label="Filter by emotion"><option value="">All emotions</option><option>joy</option><option>sadness</option><option>love</option><option>anger</option><option>fear</option><option>surprise</option><option value="uncertain">uncertain</option></select></div>
+      <div id="entries" class="entries" aria-live="polite"></div>
+    </section>
+    <footer>Made for reflection. You know your feelings best.<span>MOODMIRROR / NLP JOURNAL</span></footer>
+  </main>
+
+  <dialog id="compose-dialog" class="compose-dialog">
+    <div class="dialog-top"><div><div class="eyebrow">YOUR WORDS ARE A GOOD PLACE TO START</div><h2>A moment to reflect.</h2></div><button class="icon-button close-dialog" aria-label="Close editor">×</button></div>
+    <div class="compose-layout">
+      <form id="entry-form">
+        <div class="form-row"><label>Give this moment a name<input id="entry-title" type="text" maxlength="100" placeholder="A small win, a difficult day…"></label><label class="date-label">Date<input id="entry-date" type="date" required></label></div>
+        <label>What’s on your mind?<textarea id="entry-content" minlength="10" maxlength="10000" rows="9" required placeholder="Start anywhere. What happened today? What stayed with you? How did it make you feel?"></textarea></label>
+        <div class="editor-meta"><span>English text · 10–10,000 characters</span><span id="word-count">0 words</span></div>
+        <fieldset class="rating-field"><legend>How would you rate your mood? <span>(optional)</span></legend><div class="rating-options"><label><input type="radio" name="rating" value="1"><span>1<small>Very low</small></span></label><label><input type="radio" name="rating" value="2"><span>2<small>Low</small></span></label><label><input type="radio" name="rating" value="3"><span>3<small>Okay</small></span></label><label><input type="radio" name="rating" value="4"><span>4<small>Good</small></span></label><label><input type="radio" name="rating" value="5"><span>5<small>Very good</small></span></label></div></fieldset>
+        <p id="compose-error" class="form-error" role="alert"></p>
+        <div class="form-actions"><button type="button" class="button secondary" id="analyze-button">◎ Reflect with NLP</button><button type="submit" class="button primary" id="save-button">Save reflection ↗</button></div>
+      </form>
+      <aside class="analysis-sidebar"><div class="eyebrow">A LITTLE PERSPECTIVE</div><div id="analysis-result"><div class="analysis-placeholder">◎</div><h3>Words can reveal patterns.</h3><p>Write a few sentences, then choose “Reflect with NLP” to explore the language in your entry.</p><button type="button" class="text-link" id="sample-button">Try a sample entry ↗</button></div><div class="model-disclaimer"><strong id="model-mode">Educational demo model</strong><p>Predictions describe text patterns, not your actual feelings. This is a reflection tool, not a mental health assessment.</p></div></aside>
+    </div>
+  </dialog>
+
+  <dialog id="detail-dialog" class="detail-dialog"><div class="dialog-top"><div><div class="eyebrow" id="detail-date"></div><h2 id="detail-title"></h2></div><button class="icon-button close-dialog" aria-label="Close reflection">×</button></div><div class="detail-body"><p id="detail-content" class="full-entry"></p><div id="detail-analysis"></div><div class="correction-box"><label for="correction-emotion">Your interpretation comes first</label><p>Change the label for this entry. The original prediction is kept for comparison.</p><select id="correction-emotion"><option value="">Use model prediction</option><option>joy</option><option>sadness</option><option>love</option><option>anger</option><option>fear</option><option>surprise</option><option>uncertain</option></select><button class="button secondary" id="correct-button">Update label</button></div><div class="detail-actions"><span id="detail-rating"></span><button class="danger-link" id="delete-button">Delete this reflection</button></div><p id="detail-error" class="form-error" role="alert"></p></div></dialog>
+
+  <dialog id="model-dialog" class="model-dialog"><div class="dialog-top"><div><div class="eyebrow">BEHIND YOUR REFLECTIONS</div><h2>How MoodMirror works.</h2></div><button class="icon-button close-dialog" aria-label="Close model information">×</button></div><div class="detail-body"><p>A supervised NLP pipeline learns associations between language and six emotion labels: joy, sadness, love, anger, fear, and surprise.</p><ol class="model-steps"><li><strong>Normalize the text.</strong> Standardize case and whitespace, while keeping negation words.</li><li><strong>Represent the language.</strong> TF-IDF turns words and two-word phrases into numerical features.</li><li><strong>Suggest an emotion.</strong> Logistic regression assigns a relative score to each class. Weak or overlapping results are labeled uncertain.</li><li><strong>Reflect over time.</strong> SQLite saves entries and the dashboard aggregates your history.</li></ol><div class="model-info" id="model-information"></div><p>Scores are uncalibrated model outputs, not accuracy percentages or measures of emotion intensity. Highlighted terms are learned linear contributions. A journal can contain several emotions even though this baseline predicts one label.</p><p>The default data consists of 180 synthetic examples written for this project. It is useful for demonstrating the pipeline; it is not evidence of real-world accuracy. Run <code>python train.py</code> to evaluate a held-out split, or supply a larger labeled CSV.</p><p><strong>Your data:</strong> journal entries are stored in <code>instance/journal.sqlite3</code> on the computer running the app. They are not encrypted. There are no cloud APIs or external analytics. This app is intended for one person on localhost.</p></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

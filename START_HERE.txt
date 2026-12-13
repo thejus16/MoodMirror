@@ -1,0 +1,22 @@
+MOODMIRROR — Emotion Tracking Through Journaling
+
+1. Open this folder in VS Code.
+2. Open Terminal > New Terminal.
+3. On Windows, run:
+
+   py -3.12 -m venv .venv
+   .venv\Scripts\python.exe -m pip install -r requirements.txt
+   .venv\Scripts\python.exe run.py
+
+4. Open http://127.0.0.1:8000 in your browser.
+
+If you have Python 3.11, use py -3.11 in the first command.
+If py is unavailable, use python -m venv .venv.
+
+README.md contains complete Windows/macOS/Linux instructions.
+docs/PROJECT_REPORT.md contains the academic report and viva questions.
+docs/VERIFICATION.md records tests, measured metrics, and limitations.
+
+No API key is required. Internet is needed to install packages initially.
+The included model is an educational baseline trained on synthetic examples.
+Journal data is stored locally and is not encrypted.
